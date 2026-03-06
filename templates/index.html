@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Scam Detection AI</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+padding:40px;
+}
+
+.container{
+background:white;
+width:800px;
+margin:auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0px 10px 30px rgba(0,0,0,0.2);
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+input{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:8px;
+margin-top:10px;
+font-size:16px;
+}
+
+.card{
+background:#f5f5f5;
+padding:15px;
+margin-top:15px;
+border-radius:8px;
+}
+
+.progress{
+height:20px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+}
+
+.bar{
+height:20px;
+background:red;
+width:{{probability}};
+}
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+background:#eee;
+padding:6px;
+margin:4px 0;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛡 Scam Detection AI</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<textarea name="message"
+placeholder="Paste suspicious SMS, email or link"></textarea>
+
+<br><br>
+
+<input type="file" name="image">
+
+<button type="submit">Analyze Message</button>
+
+</form>
+
+
+{% if result %}
+
+<div class="card">
+
+<h2>{{result}}</h2>
+
+<p><b>Scam Probability:</b> {{probability}}</p>
+
+<div class="progress">
+<div class="bar"></div>
+</div>
+
+</div>
+
+{% endif %}
+
+
+<!-- EXTRA AI FEATURES -->
+
+{% if scam_type %}
+
+<div class="card">
+
+<p><b>Scam Type:</b> {{scam_type}}</p>
+<p><b>Language:</b> {{language}}</p>
+<p><b>URL Reputation:</b> {{url_status}}</p>
+
+</div>
+
+{% endif %}
+
+
+{% if db_flag %}
+
+<div class="card" style="color:red">
+
+⚠ Found in Scam Database
+
+</div>
+
+{% endif %}
+
+
+{% if tactics %}
+
+<div class="card">
+
+<h3>Psychological Manipulation</h3>
+
+<ul>
+
+{% for t in tactics %}
+<li>{{t}}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+{% endif %}
+
+
+{% if explanations %}
+
+<div class="card">
+
+<h3>AI Explanation</h3>
+
+<ul>
+
+{% for e in explanations %}
+<li>{{e}}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+{% endif %}
+
+
+{% if extracted_text %}
+
+<div class="card">
+
+<h3>Extracted Text From Screenshot</h3>
+
+<p>{{extracted_text}}</p>
+
+</div>
+
+{% endif %}
+
+
+<!-- PHONE CHECK -->
+
+<div class="card">
+
+<h3>📞 Check Spam Call Number</h3>
+
+<form method="POST">
+
+<input type="text" name="number"
+placeholder="Enter phone number (+91XXXXXXXXXX)">
+
+<button type="submit">Check Number</button>
+
+</form>
+
+</div>
+
+
+{% if phone_number %}
+
+<div class="card">
+
+<p><b>Number:</b> {{phone_number}}</p>
+<p><b>Reports:</b> {{report_count}}</p>
+<p><b>Risk Level:</b> {{risk}}</p>
+
+</div>
+
+{% endif %}
+
+
+{% if phone_error %}
+
+<div class="card" style="color:red">
+
+{{phone_error}}
+
+</div>
+
+{% endif %}
+
+
+<!-- REPORT SPAM -->
+
+<div class="card">
+
+<h3>🚨 Report Spam Call</h3>
+
+<form method="POST">
+
+<input type="text" name="report_number"
+placeholder="Enter number to report">
+
+<button type="submit">Report Number</button>
+
+</form>
+
+</div>
+
+
+{% if report_success %}
+
+<div class="card" style="color:green">
+
+Report submitted successfully
+
+</div>
+
+{% endif %}
+
+
+<!-- ANALYTICS GRAPH -->
+
+<div class="card">
+
+<h3>Scam Detection Analytics</h3>
+
+<img src="/static/graph.png?{{probability}}" width="100%">
+
+</div>
+
+
+</div>
+
+</body>
+
+</html>
